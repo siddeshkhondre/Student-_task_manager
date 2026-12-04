@@ -1,0 +1,5 @@
+{% extends 'layout.html' %}{% block content %}<h1>Add student</h1>
+<form method="post"><div class="row g-3">
+{% for name,label in [('first_name','First name'),('last_name','Last name'),('mobile_number','Mobile number'),('email','Email'),('course_name','Course name')] %}<div class="col-md-6"><label class="form-label">{{ label }}</label><input class="form-control" name="{{ name }}" {% if name=='email' %}type="email"{% else %}type="text"{% endif %} required></div>{% endfor %}
+<div class="col-md-4"><label class="form-label">Gender</label><select class="form-select" name="gender" required><option value="">Choose</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div class="col-md-4"><label class="form-label">Admission date</label><input class="form-control" type="date" name="admission_date" required></div></div><button class="btn btn-primary mt-3">Save student</button></form>{% endblock %}

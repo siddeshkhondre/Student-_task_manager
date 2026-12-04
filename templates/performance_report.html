@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Performance Report</h2>
+<table id="performance_report_table" class="table table-bordered table-striped mt-4">
+    <thead class="table-dark"><tr><th>Student ID</th><th>Student Name</th><th>Course</th><th>Tasks</th><th>Total Marks</th><th>Average Marks</th><th>Submitted</th></tr></thead>
+    <tbody>
+    {% for record in performance_records %}
+    <tr>
+        <td>{{ record.student_id }}</td>
+        <td>{{ record.first_name }} {{ record.last_name }}</td>
+        <td>{{ record.course_name }}</td>
+        <td>{{ record.total_tasks }}</td>
+        <td>{{ record.total_marks if record.total_marks is not none else 0 }}</td>
+        <td>{{ '%.2f'|format(record.average_marks) if record.average_marks is not none else '0.00' }}</td>
+        <td>{{ record.total_tasks_submitted }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+{% block scripts %}<script>$(function(){ $('#performance_report_table').DataTable(); });</script>{% endblock %}

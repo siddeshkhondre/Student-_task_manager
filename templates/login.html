@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    
+    <!-- Bootstrap CSS Link-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<style>
+        .welcome-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- welcome Model-->
+    <div>
+        class="model fade" 
+        id="welcomeModal" 
+        tabindex="-1" 
+    </div>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header border-0">
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+                <div class="modal-body text-center">
+                    <img
+                        src="{{ url_for('static', filename='images/welcome.png') }}"
+                        alt="Welcome"
+                        class="welcome-img mb-3"
+                    />
+                    <h3>Hello </h3>
+                    <p>
+                        Welcome to the Student Task Manager ! 
+                        Proudly developed by <strong> Siddesh Khondre</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+        <div class="container-mt-5">
+
+            <a class="navbar-brand" href="/">
+                Student Task Manager
+            </a>
+
+            <div class="navbar-nav">
+
+                <a class="nav-link" href="/">
+                    Home
+                </a>
+
+                <a class="nav-link" href="/tasks/">
+                    Tasks
+                </a>
+
+                <a class="nav-link" href="/assign_task/">
+                    Assign Task
+                </a>
+
+                <a class="nav-link" href="/student_tasks/">
+                    Student Tasks
+                </a>
+
+            </div>
+
+        </div>
+
+    <!--Model JS-->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const welcomeModal = new bootstrap.Modal(
+                document.getElementById('welcomeModal')
+                
+                );
+                welcomeModal.show();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>Student task report</h1>
+<table id="task_report_table" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Marks</th>
+            <th>Maximum</th>
+            <th>Description</th>
+            <th>Submitted</th>
+        </tr>
+    </thead>
+    <tbody>{% for record in task_records %}
+        <tr>
+            <td>{{ record.student_task_id }}</td>
+            <td>{{ record.first_name }} {{ record.last_name }}</td>
+            <td>{{ record.task_name }}</td>
+            <td>{{ record.submission_status }}</td>
+            <td>{{ record.marks_obtained }}</td>
+            <td>{{ record.maximum_marks }}</td>
+            <td>{{ record.task_description }}</td>
+            <td>{{ record.submission_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>{% endblock %}{% block scripts %}
+<script>$(function(){ $('#task_report_table').DataTable(); });
+    
+</script>{% endblock %}

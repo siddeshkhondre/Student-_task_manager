@@ -1,0 +1,49 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>Assign task</h1>
+<form method="post" class="row g-3">
+<div class="col-md-6">
+    <label class="form-label">
+        Student
+    </label>
+    <select name="student_id" class="form-select" required>
+        <option value="">
+            Select student
+        </option>
+        {% for student in students %}
+        <option value="{{ student.student_id }}">
+            {{ student.first_name }} {{ student.last_name }}
+        </option>
+        {% endfor %}
+    </select>
+</div>
+<div class="col-md-6">
+    <label class="form-label">Task</label>
+    <select name="task_id" class="form-select" required>
+        <option value="">Select task</option>
+        {% for task in tasks %}
+        <option value="{{ task.task_id }}">{{ task.task_name }}</option>
+        {% endfor %}
+    </select>
+</div>
+<div class="col-md-4">
+    <label class="form-label">Status</label>
+    <select name="submission_status" class="form-select" required>
+        <option>Assigned</option>
+        <option>In Progress</option>
+        <option>Submitted</option>
+    </select>
+</div>
+<div class="col-md-4">
+    <label class="form-label">Marks (optional)</label>
+    <input type="number" min="0" name="marks_obtained" class="form-control">
+</div>
+<div class="col-md-12">
+    <label class="form-label">Remarks</label>
+    <textarea name="remarks" class="form-control"></textarea>
+</div>
+<div>
+    <button class="btn btn-primary">Save assignment</button>
+</div>
+</form>
+{% endblock %}

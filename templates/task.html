@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Task List</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Task Name</th>
+            <th>Due Date</th>
+            <th>Maximum Marks</th>
+            <th>Task Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for task in task  %}
+        <tr>
+            <td>{{ task.task_id }}</td>
+            <td>{{ task.task_name }}</td>
+            <td>{{ task.due_date }}</td>
+            <td>{{ task.task_maximum_mark }}</td>
+            <td>{{ task.task_discription }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+
+    $(document).ready(function() {
+        $('#task_table').DataTable();
+    });
+    // Add any necessary JavaScript for the task list page
+
+</script>
+{% endblock %}
