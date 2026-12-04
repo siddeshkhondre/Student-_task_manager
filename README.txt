@@ -9,3 +9,4 @@ Student Task Manager - setup
 5. Open http://127.0.0.1:5000
 
 The task and student_task table names are singular, matching the SQL setup.
+
