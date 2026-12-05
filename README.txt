@@ -1,51 +1,11 @@
-#Student Task Manager
-Student Task Manager is a beginner-friendly backend web application developed using:
+Student Task Manager - setup
 
+1. Install packages: python -m pip install -r requirements.txt
+2. Create/update the project database by running sql/database.sql in MySQL.
+   The database name used by this project is student_task_manager.
+3. Set DB_PASSWORD to the password for your local MySQL account. In PowerShell:
+   $env:DB_PASSWORD = 'your-password'
+4. Start the app: python app.py
+5. Open http://127.0.0.1:5000
 
-- Python.
-- Flask.
-- MySQL.
-- Bootstrap.
-- DataTables.
-- HTML.
-- CSS.
-- JavaScript.
-
-#Features
-- Student Management.
-- Attendance Management.
-- Task Management.
-- Task Assignment.
-- Performance Reports.
-- Attendance Reports.
-- Login Authentication.
-- Dashboard Analytics.
-
-#Technologies Used
-- Python.
-- Flask.
-- MySQL.
-- HTML.
-- Bootstrap.
-- jQuery.
-- DataTables.
-
-#Modules
-1. Student CRUD.
-2. Attendance.
-3. Tasks.
-4. Student Task Assignment.
-5. Reports.
-6. Authentication.
-
-#Learning Concepts
-- CRUD Operations.
-- SQL Queries.
-- INNER JOIN.
-- LEFT JOIN.
-- GROUP BY.
-- Aggregate Functions.
-- Flask Routing.
-- Session Management.
-Developed For
-On-the-Job Training (OJT) Program for IT Students.
+The task and student_task table names are singular, matching the SQL setup.

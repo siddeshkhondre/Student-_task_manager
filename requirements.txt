@@ -1,3 +1,2 @@
 flask
 mysql-connector-python
-gunicorn==27.0.1
