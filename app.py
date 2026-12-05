@@ -127,11 +127,12 @@ def add_student():
         mobile_number = request.form['mobile_number']
         email = request.form['email']
         course_name = request.form['course_name']
+        admission_date = request.form['admission_date']
 
         connection = get_database_connection()
         cursor = connection.cursor()
-        query = "INSERT INTO students (first_name, last_name, gender, mobile_number, email, course_name,admission_date) VALUES (%s, %s, %s, %s, %s, %s,CURDATE())"
-        cursor.execute(query, (first_name, last_name, gender, mobile_number, email, course_name))
+        query = "INSERT INTO students (first_name, last_name, gender, mobile_number, email, course_name, admission_date) VALUES (%s, %s, %s, %s, %s, %s, %s)"
+        cursor.execute(query, (first_name, last_name, gender, mobile_number, email, course_name, admission_date))
         connection.commit()
         cursor.close()
         connection.close()
@@ -204,7 +205,7 @@ def edit_student(student_id):
     return render_template('edit_student.html', student=student)
 
 #Delete student
-@app.route('/delete_student/<int:student_id>')
+@app.route('/delete_student/<int:student_id>', methods=['POST'])
 def delete_student(student_id):
 
     #Create database connection
@@ -279,8 +280,11 @@ def attendance():
         # save changes
         connection.commit()
 
-        # redirect to attendance page
-        return redirect('/attendance')
+        cursor.close()
+        connection.close()
+
+        # redirect to attendance report page
+        return redirect('/attendance_report/')
 
     # Fetch all students
     query = """
@@ -439,6 +443,9 @@ def assign_task():
 
         #save changes
         connection.commit()
+
+        cursor.close()
+        connection.close()
 
         #Redirect page to the student tasks report page
         return redirect('/student_tasks/')
