@@ -6,6 +6,11 @@ app=Flask(__name__)
 
 app.secret_key='Students_task_manager'
 
+@app.before_request
+def check_login():
+    if request.endpoint not in ('login', 'logout', 'static') and 'user_id' not in session:
+        return redirect('/login/')
+
 # login page
 @app.route('/login/', methods=['GET', 'POST'])
 def login():
@@ -44,7 +49,7 @@ def login():
 @app.route('/logout/')
 def logout():
     session.clear()
-    return redirect('/login')
+    return redirect('/login/')
 
 
 
